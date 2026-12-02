@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   TEMA CUPOM DO BURRINHO
+   Todas as cores e fontes do painel ficam aqui. Para ajustar a
+   identidade visual, mude só este bloco.
+   ============================================================ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Laranja da marca (botões, destaques) */
+  --color-brand: #ff914f;
+  --color-brand-hover: #f27a2f;
+  --color-brand-deep: #c4580f; /* texto laranja sobre fundo claro */
+  --color-brand-soft: #fff1e6; /* fundo suave de item ativo */
+  --color-brand-peach: #ffe6bc; /* círculos dos ícones */
+
+  /* Azul-marinho (botão secundário) e azul de links */
+  --color-navy: #0d599c;
+  --color-navy-hover: #0a4780;
+  --color-link: #2587e9;
+
+  /* Texto */
+  --color-ink: #1e2836;
+  --color-muted: #6b717f;
+
+  /* Fundos e bordas do tema claro */
+  --color-mist: #f3f9fe;
+  --color-mist-deep: #d3e4fc;
+  --color-line: #e1ebf6;
+
+  /* Tema escuro (azul-noite, combinando com o mascote) */
+  --color-night: #0d1726;
+  --color-night-card: #13233a;
+  --color-night-line: #233853;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans text-ink bg-mist antialiased;
+  }
+  .dark body {
+    @apply bg-night text-slate-100;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  * {
+    @apply transition-colors duration-200;
+  }
+}
